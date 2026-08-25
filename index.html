@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Review Integrity Gate — Gangnam Beauty Guide</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-copy">
+      <p class="kicker">Gangnam Beauty Guide</p>
+      <h1>Review Integrity Gate</h1>
+      <p class="subtitle">Conservative duplicate screening for syndicated medical reviews before publication.</p>
+    </div>
+    <p class="badge">Editorial QA prototype</p>
+  </header>
+
+  <main id="main">
+    <p class="snapshot-note">
+      Illustrative snapshot only. Clinic names reference publicly visible Gangnam review patterns.
+      Nothing on this page is a fraud finding or a confirmed duplicate.
+    </p>
+
+    <section class="summary-section" aria-labelledby="summary-heading">
+      <h2 id="summary-heading" class="visually-hidden">Check summary</h2>
+      <ul class="summary-grid">
+        <li class="summary-card">
+          <p class="summary-value" data-summary="scanned" aria-live="polite">—</p>
+          <p class="summary-label">Pairs scanned</p>
+        </li>
+        <li class="summary-card summary-card--red">
+          <p class="summary-value" data-summary="auto">—</p>
+          <p class="summary-label">Auto-duplicate</p>
+        </li>
+        <li class="summary-card summary-card--amber">
+          <p class="summary-value" data-summary="holds">—</p>
+          <p class="summary-label">Editorial holds</p>
+        </li>
+        <li class="summary-card summary-card--green">
+          <p class="summary-value" data-summary="keep">—</p>
+          <p class="summary-label">Keep separate</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="run-section" aria-labelledby="run-heading">
+      <div class="run-copy">
+        <h2 id="run-heading">Integrity check</h2>
+        <p>Four labelled pairs. Auto-suppress only when stable source IDs match exactly.</p>
+      </div>
+      <div class="run-controls">
+        <button type="button" class="btn-primary" id="run-btn">Run integrity check</button>
+        <button type="button" class="btn-secondary" id="reset-btn" hidden>Reset</button>
+      </div>
+      <ol class="scan-steps" id="scan-steps" aria-hidden="true">
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+      </ol>
+      <p class="progress" id="progress" role="status" aria-live="polite">
+        Ready to scan four illustrative pairs.
+      </p>
+    </section>
+
+    <aside class="policy-banner" role="note">
+      <p>Semantic similarity can create a review task. It can never delete a patient story.</p>
+    </aside>
+
+    <section class="results-section" aria-labelledby="results-heading">
+      <h2 id="results-heading">Candidate pairs</h2>
+      <p class="empty-state" id="empty-state">
+        Run the check to inspect four labelled illustrative pairs. Results are queued for editors, not published as facts.
+      </p>
+      <div id="results" class="results"></div>
+    </section>
+
+    <section class="decision-policy" aria-labelledby="policy-heading">
+      <h2 id="policy-heading">Decision policy</h2>
+      <ol class="policy-list">
+        <li>
+          <h3>Exact stable source ID</h3>
+          <p>Auto-suppress. The only automatic action.</p>
+        </li>
+        <li>
+          <h3>Strong similarity without stable identity</h3>
+          <p>Editorial hold. Similarity opens a queue item; it does not prove duplication.</p>
+        </li>
+        <li>
+          <h3>Weak or context-only similarity</h3>
+          <p>Keep separate. Shared clinic or procedure is expected in this market.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Prototype built from a small illustrative snapshot inspired by publicly visible Gangnam Beauty Guide review patterns. No claim is made that any displayed candidate is actually duplicated.</p>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This prototype needs JavaScript to run the integrity check.</p>
+  </noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>
